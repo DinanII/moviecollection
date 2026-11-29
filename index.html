@@ -114,7 +114,7 @@
         }
 
         async function getMovies() {
-            const moviesResponse = await fetch('/movies.json')
+            const moviesResponse = await fetch('movies.json')
 
             if (!moviesResponse.ok) {
                 throw new Error(`HTTP error! Status: ${moviesResponse.status}`);
@@ -126,7 +126,7 @@
         }
 
         async function getLegoSets() {
-            const legoSetResponse = await fetch('/legosets.json')
+            const legoSetResponse = await fetch('legosets.json')
 
             if (!legoSetResponse.ok) {
                 throw new Error(`HTTP error! Status: ${legoSetResponse.status}`);
