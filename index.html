@@ -64,10 +64,19 @@
         const resetBtn = document.getElementById('resetBtn')
         resetBtn.addEventListener('click', resetFilters)
 
-        await getMovies()
-        await getLegoSets()
+        const collections = [
+            { fileName: 'legosets.json', typeName: 'Legoset' },
+            { fileName: 'movies.json', typeName: 'Film' },
+            // { fileName: 'wiigames.json', type: 'Wii-spel' }
+        ]
+
+        for (let index = 0; index < collections.length; index++) {
+            const collection = collections[index];
+            await getCollection(collection.fileName, collection.typeName)
+        }
 
         setTableEntries(allItems)
+
         filterType.innerHTML += `<option>-</option>`
         for (let index = 0; index < types.length; index++) {
             const typeEntry = types[index];
@@ -81,7 +90,7 @@
 
             setTableEntries(
                 allItems.filter((item) => {
-                    
+
                     const matchesName = item.name.toLowerCase().includes(nameSearchValue)
 
                     const matchesType = typeToFilter == '-' || item.type.toLowerCase() == typeToFilter
@@ -113,41 +122,33 @@
             }
         }
 
-        async function getMovies() {
-            const moviesResponse = await fetch('movies.json')
-
-            if (!moviesResponse.ok) {
-                throw new Error(`HTTP error! Status: ${moviesResponse.status}`);
+        async function getCollection(fileName, typeName) {
+            const response = await fetch(fileName)
+            if (!response.ok) {
+                console.error(`Failed to obtain file ${fileName}, status: ${response.status}`)
             }
+            allItems = allItems.concat(await response.json())
+            types.push(typeName)
 
-            allItems = allItems.concat(await moviesResponse.json())
-            // allItems.push(await moviesResponse.json())
-            types.push('Movie')
-        }
-
-        async function getLegoSets() {
-            const legoSetResponse = await fetch('legosets.json')
-
-            if (!legoSetResponse.ok) {
-                throw new Error(`HTTP error! Status: ${legoSetResponse.status}`);
-            }
-
-            // allItems.push(await legoSetResponse.json())
-            allItems = allItems.concat(await legoSetResponse.json())
-            types.push('Legoset')
         }
     </script>
     <script>
-        const itemsString = ``
+        //         const itemsString =
+        //             `* Mario Kart Wii  (optioneel, heb al een hoesje)
+        // * Wii Sports (optioneel, heb al een hoesje)
+        // * New Super Mario Bros. Wii
+        // * Tron Evolution Battle Grids
+        // * Call of Duty Modern Warfare Reflex edition
+        // * Skylander Giants`
 
-        const splitItems = itemsString.split('-')
-        let finalItemArr = []
-        for (let index = 0; index < splitItems.length; index++) {
-            const currentItem = splitItems[index];
-            let newItem = { name: currentItem.trim(), type: "legoset" }
-            finalItemArr.push(newItem)
-        }
-        document.getElementById('outputElem').innerText = JSON.stringify(finalItemArr)
+        //         const splitItems = itemsString.split('*')
+        //         let finalItemArr = []
+        //         for (let index = 0; index < splitItems.length; index++) {
+        //             const currentItem = splitItems[index];
+        //             let newItem = { name: currentItem.trim(), type: "legoset" }
+        //             finalItemArr.push(newItem)
+        //         }
+        //         document.getElementById('outputElem').innerText = JSON.stringify(finalItemArr)
     </script>
 </body>
 
